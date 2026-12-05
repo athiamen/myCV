@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import CVPage from './pages/CVPage'
 import Projects from './pages/Projects'
 import Assistant from './pages/Assistant'
+import Contact from './pages/Contact'
 
 export default function App() {
   const route = useRoute()
@@ -53,6 +54,7 @@ export default function App() {
   if (top === 'cv') page = <CVPage view={route.path.split('/')[2]} theme={theme} />
   else if (top === 'projets') page = <Projects params={route.params} />
   else if (top === 'assistant') page = <Assistant key={route.params.get('q') ?? ''} initial={route.params.get('q') ?? ''} />
+  else if (top === 'contact') page = <Contact />
   else page = <Home />
 
   return (

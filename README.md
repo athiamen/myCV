@@ -16,6 +16,7 @@ Modifier ce fichier met à jour toutes les vues, l'assistant de recherche **et l
 | **CV → Données RDF** | Explorateur de triplets (motif `?s ?p ?o`) et source Turtle |
 | **Projets** | Filtres par domaine, compétence et mot-clé |
 | **Assistant** | RAG côté client : découpage du CV, index BM25 français, synonymes FR/EN, tolérance aux fautes, réponse extractive citée |
+| **Contact** | Formulaire (nom, prénom, e-mail, téléphone, message) envoyé par e-mail via [FormSubmit](https://formsubmit.co) — voir `src/lib/contact.ts` |
 
 Recherche globale : **Ctrl + K**. Thème clair ou sombre (bouton soleil / lune ; par défaut, celui du système).
 
@@ -27,6 +28,15 @@ npm run dev      # http://localhost:5173
 npm run build    # génère dist/
 npm run preview  # sert dist/
 ```
+
+## Formulaire de contact
+
+L'adresse qui reçoit les messages est lue dans la variable d'environnement `VITE_CONTACT_EMAIL` :
+
+- **en local** : copier `.env.example` en `.env.local` et y mettre l'adresse (`.env.local` n'est jamais commité) ;
+- **sur GitHub Pages** : créer le secret de dépôt `CONTACT_EMAIL` (*Settings → Secrets and variables → Actions → New repository secret*).
+
+Au premier message, FormSubmit envoie un e-mail d'activation à cette adresse : cliquer sur le lien une fois.
 
 ## Mettre à jour le CV
 

@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # recipient of the contact form — Settings > Secrets and variables > Actions > CONTACT_EMAIL
+          VITE_CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

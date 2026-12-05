@@ -7,6 +7,7 @@ const NAV = [
   { to: '/cv', label: 'CV', icon: 'doc' },
   { to: '/projets', label: 'Projets', icon: 'folder' },
   { to: '/assistant', label: 'Assistant', icon: 'spark' },
+  { to: '/contact', label: 'Contact', icon: 'mail' },
 ]
 
 type Props = { path: string; theme: ThemeId; setTheme: (t: ThemeId) => void; onSearch: () => void }

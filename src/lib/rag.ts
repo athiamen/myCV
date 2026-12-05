@@ -57,8 +57,8 @@ function buildChunks(): Chunk[] {
     id: 'contact',
     kind: 'Contact',
     title: 'Coordonnées',
-    text: `Email : ${cv.email}. Téléphone : ${cv.phone}. Ville : ${cv.city} (${cv.postalCode}), ${cv.country}. Pour contacter ou joindre Antoine, écrire un mail ou appeler.`,
-    route: '/cv/classique?focus=contact',
+    text: `Email : ${cv.email}. Téléphone : ${cv.phone}. Ville : ${cv.city} (${cv.postalCode}), ${cv.country}. Pour contacter ou joindre Antoine, utiliser le formulaire de contact du site (message), écrire un mail ou appeler.`,
+    route: '/contact',
   })
 
   for (const e of cv.experiences) {
@@ -260,7 +260,9 @@ const SYNONYMS: Record<string, string> = {
   english: 'anglais',
   anglais: 'anglais langues',
   parle: 'langues',
-  contact: 'email telephone contacter',
+  contact: 'email telephone contacter formulaire message',
+  message: 'formulaire contact',
+  ecrire: 'formulaire contact email',
   contacter: 'email telephone',
   joindre: 'email telephone',
   mail: 'email',

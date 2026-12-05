@@ -1833,6 +1833,116 @@ kbd {
   color: var(--muted);
 }
 
+/* ------------------------------- contact ------------------------------ */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.field-label b {
+  color: var(--accent);
+}
+.field-label em {
+  color: var(--muted);
+  font-weight: 400;
+  font-style: normal;
+}
+.field-label small {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  outline: none;
+  resize: vertical;
+  font: inherit;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 22%, transparent);
+}
+.field.invalid input,
+.field.invalid textarea {
+  border-color: #ef4444;
+}
+.field-error,
+.form-error {
+  color: #ef4444;
+  font-size: 0.82rem;
+}
+.form-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.form-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.form-foot p {
+  margin: 0;
+  max-width: 46ch;
+}
+.sent {
+  text-align: center;
+  padding: 30px 10px;
+}
+.sent-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  background: var(--grad);
+  color: #fff;
+}
+.contact-cta {
+  margin-top: 14px;
+}
+
 /* ------------------------------ palette ------------------------------ */
 
 .palette-backdrop {
@@ -1922,7 +2032,8 @@ kbd {
   .hero,
   .classic,
   .graph-shell,
-  .assistant-layout {
+  .assistant-layout,
+  .contact-layout {
     grid-template-columns: 1fr;
   }
   .hero-photo {
@@ -1974,6 +2085,13 @@ kbd {
   }
   .stats {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+  .form-foot {
+    flex-direction: column;
+    align-items: stretch;
   }
   .doc-actions {
     margin-left: 0;

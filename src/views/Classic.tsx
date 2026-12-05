@@ -35,6 +35,9 @@ export default function Classic() {
               <Icon name="pin" size={16} /> {cv.postalCode} {cv.city}, {cv.country}
             </li>
           </ul>
+          <a className="btn small primary contact-cta" href={href('/contact')}>
+            <Icon name="send" size={14} /> M’envoyer un message
+          </a>
         </div>
 
         <div className="card" id="item-langues">

@@ -40,6 +40,9 @@ export default function Home() {
             <a className="btn" href={href('/cv/document')}>
               <Icon name="doc" size={16} /> Version document
             </a>
+            <a className="btn" href={href('/contact')}>
+              <Icon name="mail" size={16} /> Me contacter
+            </a>
             <a className="btn ghost" href={href('/cv/document?mode=pdf')}>
               <Icon name="download" size={16} /> PDF
             </a>
