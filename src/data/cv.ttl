@@ -1,102 +1,288 @@
 @prefix schema: <http://schema.org/> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix cv: <http://example.com/ns#/> .
-@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix vcard:  <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix cv:     <https://athiamen.github.io/myCV/ns#> .
 
-cv:Antoine_THIAMENY a schema:Person, foaf:Person ;
-  schema:name "THIAMENY Antoine"@fr ;
+# ---------------------------------------------------------------------------
+#  CV d'Antoine THIAMENY — source unique de vérité du site.
+#  Toutes les vues (classique, document, graphes, assistant) sont générées
+#  à partir de ce fichier. Pour mettre le site à jour : modifier ce fichier.
+#
+#  Conventions :
+#   - cv:order       ordre d'affichage (plus petit = en premier)
+#   - cv:usesSkill   relie une expérience / un projet à une compétence
+#   - cv:tasks       liste ordonnée de points (puces)
+# ---------------------------------------------------------------------------
+
+cv:me a schema:Person, foaf:Person ;
+  schema:givenName "Antoine" ;
+  schema:familyName "THIAMENY" ;
+  schema:name "Antoine THIAMENY" ;
+  schema:jobTitle "Stage Ingénieur Informatique"@fr ;
+  cv:track "Système Informatique | Développement Logiciel"@fr ;
   schema:description "Élève ingénieur rigoureux et dynamique, doté d'un excellent sens du relationnel et d'un véritable esprit d'équipe. Ponctuel, polyvalent et passionné par l'informatique, je reste à l'écoute des besoins de ceux qui m'entourent."@fr ;
-  schema:telephone "+33787249373" ;
-  schema:email ("antoine.thiameny@etu.utc.fr") ;
+  schema:image "img/photo.jpg" ;
+  schema:telephone "+33 7 87 24 93 73" ;
+  schema:email "antoine.thiameny@etu.utc.fr" ;
   schema:address [
-    a vcard:Addresse ;
+    a vcard:Address ;
     vcard:postal-code "60200" ;
     vcard:locality "Compiègne" ;
     vcard:country-name "France"@fr
   ] ;
-  cv:interests ("Cuisine"@fr "Lecture"@fr "Scoutisme"@fr "Escalade"@fr) ;
-  cv:language [ cv:languageName "Français"@fr ; cv:proficiency "Langue natale"@fr ] ,
-               [ cv:languageName "Anglais"@en ; cv:proficiency "B2"@en ] ;
+  cv:interest "Cuisine"@fr, "Lecture"@fr, "Scoutisme"@fr, "Escalade"@fr ;
+  schema:knowsLanguage cv:lang_fr, cv:lang_en ;
   schema:alumniOf cv:UTC ;
-  cv:education (cv:edu_prepa cv:edu_ingenieur cv:edu_lycee) ;
-  cv:workExperience (cv:we_epsf cv:we_weldom cv:we_cafe_oustal) ;
-  cv:awards (cv:award_bourse) ;
-  cv:authors (cv:contact) ;
-  cv:skills cv:skills ;
-  cv:projects cv:projects ;
+  cv:hasEducation cv:edu_ingenieur, cv:edu_prepa, cv:edu_bac ;
+  cv:hasExperience cv:we_epsf, cv:we_weldom, cv:we_cafe_oustal ;
+  cv:hasAward cv:award_bouygues ;
+  cv:hasProject cv:p_crypto, cv:p_vehicule, cv:p_turtlebot, cv:p_video, cv:p_messagerie,
+                cv:p_mobile_cyber, cv:p_bourse, cv:p_7wonders, cv:p_vr, cv:p_ia,
+                cv:p_bibliotheque, cv:p_prediction, cv:p_moe_bar ;
   dct:created "2023-10-15"^^xsd:date ;
-  dct:modified "2026-09-30"^^xsd:date .
+  dct:modified "2026-12-05"^^xsd:date .
 
-cv:UTC a schema:University ;
-  schema:name "Université de Technologie de Compiègne (UTC)"@fr ;
-  schema:description "Depuis septembre 2021 : Prépa intégrée. Depuis février 2024 : Cycle ingénieur, Département Génie Informatique."@fr .
+# --- Langues ---------------------------------------------------------------
 
-cv:edu_prepa a schema:EducationalOccupationalCredential ;
-  schema:name "Prépa intégrée (UTC)"@fr ;
-  schema:startDate "2021-09" ;
-  schema:endDate "2024-02" ;
-  schema:description "Formation post-bac de l'Université de Technologie de Compiègne (Prépa intégrée)."@fr .
+cv:lang_fr a schema:Language ;
+  schema:name "Français"@fr ; cv:proficiency "Langue natale"@fr ; cv:order 1 .
+
+cv:lang_en a schema:Language ;
+  schema:name "Anglais"@fr ; cv:proficiency "B2"@fr ; cv:order 2 .
+
+# --- Établissements --------------------------------------------------------
+
+cv:UTC a schema:CollegeOrUniversity ;
+  schema:name "Université de Technologie de Compiègne"@fr ;
+  schema:alternateName "UTC" ;
+  schema:logo "img/utc.png" ;
+  schema:location "Compiègne, France"@fr .
+
+cv:lycee_einstein a schema:HighSchool ;
+  schema:name "Lycée Albert Einstein"@fr ;
+  schema:location "Bagnols-sur-Cèze, France"@fr .
+
+cv:EPSF a schema:GovernmentOrganization ;
+  schema:name "Établissement Public de Sécurité Ferroviaire"@fr ;
+  schema:alternateName "EPSF" ;
+  schema:logo "img/epsf.png" ;
+  schema:location "Amiens, France"@fr .
+
+cv:Weldom a schema:Organization ;
+  schema:name "Weldom"@fr ;
+  schema:location "Bagnols-sur-Cèze, France"@fr .
+
+cv:CafeOustal a schema:Organization ;
+  schema:name "Café de l'Oustal"@fr ;
+  schema:location "Uzès, France"@fr .
+
+# --- Formation -------------------------------------------------------------
 
 cv:edu_ingenieur a schema:EducationalOccupationalCredential ;
-  schema:name "Cycle ingénieur, Département Génie Informatique (UTC)"@fr ;
+  schema:name "Cycle ingénieur — Département Génie Informatique"@fr ;
+  schema:provider cv:UTC ;
   schema:startDate "2024-02" ;
   schema:endDate "2026" ;
-  schema:description "Formation d'ingénieur en Génie Informatique, filière Système Informatique | Développement Logiciel."@fr .
+  schema:description "Formation d'ingénieur en Génie Informatique, filière Système Informatique | Développement Logiciel."@fr ;
+  cv:order 1 .
 
-cv:edu_lycee a schema:EducationalOccupationalCredential ;
-  schema:name "Baccalauréat général - Lycée Albert Einstein, Bagnols-sur-Cèze"@fr ;
-  schema:endDate "2021"^^xsd:gYear ;
-  schema:description "Baccalauréat session 2021 - Mention Très Bien."@fr .
+cv:edu_prepa a schema:EducationalOccupationalCredential ;
+  schema:name "Prépa intégrée"@fr ;
+  schema:provider cv:UTC ;
+  schema:startDate "2021-09" ;
+  schema:endDate "2024-02" ;
+  schema:description "Classe préparatoire intégrée de l'Université de Technologie de Compiègne."@fr ;
+  cv:order 2 .
 
-cv:award_bourse a schema:Award ;
+cv:edu_bac a schema:EducationalOccupationalCredential ;
+  schema:name "Baccalauréat général"@fr ;
+  schema:provider cv:lycee_einstein ;
+  schema:endDate "2021" ;
+  cv:honors "Mention Très Bien"@fr ;
+  schema:description "Baccalauréat général, session 2021, obtenu avec la mention Très Bien."@fr ;
+  cv:order 3 .
+
+# --- Distinctions ----------------------------------------------------------
+
+cv:award_bouygues a schema:Award ;
   schema:name "Bourse de la Fondation Francis Bouygues"@fr ;
-  schema:description "Lauréat - Boursier au mérite (sélectionnant 100 bacheliers par an en France)."@fr ;
-  schema:startDate "2021-09" .
+  schema:startDate "2021-09" ;
+  schema:description "Lauréat — boursier au mérite (100 bacheliers sélectionnés par an en France)."@fr .
+
+# --- Expériences professionnelles ------------------------------------------
 
 cv:we_epsf a schema:Role ;
-  schema:roleName "Assistant ingénieur (Stage) - Système Informatique | Développement Logiciel"@fr ;
-  schema:memberOf [ schema:name "Établissement Public de Sécurité Ferroviaire, Amiens, France"@fr ] ;
+  schema:roleName "Assistant ingénieur (stage)"@fr ;
+  schema:memberOf cv:EPSF ;
   schema:startDate "2025-09" ;
   schema:endDate "2026-02" ;
-  schema:description "Définition et mise en place des règles de qualité pour la validation des données. Conception d'une pipeline de déclaration automatique des données. Mise en place d'indicateurs de performance sur la qualité des données de sécurité ferroviaire. Analyse de données."@fr .
+  cv:tasks (
+    "Définition et mise en place des règles de qualité pour la validation des données."@fr
+    "Conception d'une pipeline de déclaration automatique des données."@fr
+    "Mise en place d'indicateurs de performance sur la qualité des données de sécurité ferroviaire."@fr
+    "Analyse de données."@fr
+  ) ;
+  cv:usesSkill cv:sk_data, cv:sk_db ;
+  cv:order 1 .
 
 cv:we_weldom a schema:Role ;
   schema:roleName "Assistant logisticien"@fr ;
-  schema:memberOf [ schema:name "Weldom, Bagnols-sur-Cèze, France"@fr ] ;
+  schema:memberOf cv:Weldom ;
   schema:startDate "2022-01" ;
   schema:endDate "2022-02" ;
-  schema:description "Supervision des commandes, inventaire et pointage journalier, gestion du stock et préparation des commandes clients."@fr .
+  cv:tasks (
+    "Supervision des commandes, inventaire et pointage journalier."@fr
+    "Gestion du stock et préparation des commandes clients."@fr
+  ) ;
+  cv:order 2 .
 
 cv:we_cafe_oustal a schema:Role ;
   schema:roleName "Assistant cuisinier"@fr ;
-  schema:memberOf [ schema:name "Café de l'Oustal, Uzès, France"@fr ] ;
+  schema:memberOf cv:CafeOustal ;
   schema:startDate "2021-07" ;
   schema:endDate "2021-09" ;
-  schema:description "Mise en place du poste des entrées et formation des commis de cuisine dans un environnement à fort rythme."@fr .
+  cv:tasks (
+    "Mise en place du poste des entrées."@fr
+    "Formation des commis de cuisine dans un environnement à fort rythme."@fr
+  ) ;
+  cv:order 3 .
 
-cv:skills a schema:ItemList ;
-  schema:itemListElement (
-    "Python" "C / C++ / C#" "Java / JavaScript" "SQL, PHP, HTML/CSS"
-    "React, Spring Boot, TypeScript" "Go, Rust" "SPARQL / SHACL" "Qt Creator" "Unity"
-    "Cybersécurité"@fr "Automatique & Capteurs intelligents"@fr "Bases de données"@fr
-    "Analyse de données"@fr "Gestion de projet"@fr
-  ) .
+# --- Compétences -----------------------------------------------------------
 
-cv:projects a schema:ItemList ;
-  schema:itemListElement (
-    "Seven Wonders Duel - Jeu vidéo de plateau"@fr
-    "Jeu vidéo en réalité virtuelle (Casque ou CAVE VR)"@fr
-    "Jeu stratégique à somme nulle - moteur de décision IA"@fr
-    "Base de données de bibliothèque - gestion d'emprunts"@fr
-    "Développement Web - Application de messagerie"@fr
-    "Développement Mobile - Sensibilisation Cybersécurité"@fr
-    "Utilisation de modèles de données pour la prédiction"@fr
-    "MOE - Gestion de projet - Restauration d'un bar à Compiègne"@fr
-    "Gestion de projet - Conception d'une application de partage vidéo"@fr
-  ) .
+cv:cat_lang  a cv:SkillCategory ; schema:name "Langages"@fr ; cv:order 1 .
+cv:cat_fw    a cv:SkillCategory ; schema:name "Frameworks & outils"@fr ; cv:order 2 .
+cv:cat_dom   a cv:SkillCategory ; schema:name "Domaines"@fr ; cv:order 3 .
 
-cv:contact a schema:ContactPoint ;
-  schema:telephone "+33787249373" ;
-  schema:email ("antoine.thiameny@etu.utc.fr") .
+cv:sk_python  a cv:Skill ; schema:name "Python" ;            cv:category cv:cat_lang ; cv:order 1 .
+cv:sk_c       a cv:Skill ; schema:name "C / C++ / C#" ;      cv:category cv:cat_lang ; cv:order 2 .
+cv:sk_java    a cv:Skill ; schema:name "Java" ;              cv:category cv:cat_lang ; cv:order 3 .
+cv:sk_js      a cv:Skill ; schema:name "JavaScript / TypeScript" ; cv:category cv:cat_lang ; cv:order 4 .
+cv:sk_sql     a cv:Skill ; schema:name "SQL" ;               cv:category cv:cat_lang ; cv:order 5 .
+cv:sk_web     a cv:Skill ; schema:name "PHP, HTML / CSS" ;   cv:category cv:cat_lang ; cv:order 6 .
+cv:sk_go      a cv:Skill ; schema:name "Go" ;                cv:category cv:cat_lang ; cv:order 7 .
+cv:sk_rust    a cv:Skill ; schema:name "Rust" ;              cv:category cv:cat_lang ; cv:order 8 .
+cv:sk_sparql  a cv:Skill ; schema:name "SPARQL / SHACL" ;    cv:category cv:cat_lang ; cv:order 9 .
+cv:sk_matlab  a cv:Skill ; schema:name "Matlab / Simulink" ; cv:category cv:cat_lang ; cv:order 10 .
+
+cv:sk_react   a cv:Skill ; schema:name "React / React Native" ; cv:category cv:cat_fw ; cv:order 1 .
+cv:sk_spring  a cv:Skill ; schema:name "Spring Boot / Thymeleaf" ; cv:category cv:cat_fw ; cv:order 2 .
+cv:sk_javafx  a cv:Skill ; schema:name "JavaFX" ;            cv:category cv:cat_fw ; cv:order 3 .
+cv:sk_qt      a cv:Skill ; schema:name "Qt Creator" ;        cv:category cv:cat_fw ; cv:order 4 .
+cv:sk_docker  a cv:Skill ; schema:name "Docker" ;            cv:category cv:cat_fw ; cv:order 5 .
+cv:sk_unity   a cv:Skill ; schema:name "Unity" ;             cv:category cv:cat_fw ; cv:order 6 .
+cv:sk_linux   a cv:Skill ; schema:name "Linux (Debian)" ;    cv:category cv:cat_fw ; cv:order 7 .
+
+cv:sk_cyber   a cv:Skill ; schema:name "Cybersécurité"@fr ;  cv:category cv:cat_dom ; cv:order 1 .
+cv:sk_auto    a cv:Skill ; schema:name "Automatique & capteurs intelligents"@fr ; cv:category cv:cat_dom ; cv:order 2 .
+cv:sk_db      a cv:Skill ; schema:name "Bases de données"@fr ; cv:category cv:cat_dom ; cv:order 3 .
+cv:sk_data    a cv:Skill ; schema:name "Analyse de données"@fr ; cv:category cv:cat_dom ; cv:order 4 .
+cv:sk_pm      a cv:Skill ; schema:name "Gestion de projet"@fr ; cv:category cv:cat_dom ; cv:order 5 .
+cv:sk_distrib a cv:Skill ; schema:name "Systèmes répartis"@fr ; cv:category cv:cat_dom ; cv:order 6 .
+cv:sk_ai      a cv:Skill ; schema:name "Intelligence artificielle"@fr ; cv:category cv:cat_dom ; cv:order 7 .
+
+# --- Projets ---------------------------------------------------------------
+
+cv:p_crypto a schema:CreativeWork ;
+  schema:name "Protection et cryptographie de machines Linux"@fr ;
+  schema:description "Sécurisation de plusieurs machines Linux (Debian) : cryptographie asymétrique (création de clés privées / publiques) et paramétrage des machines."@fr ;
+  schema:keywords "Linux, Debian, cryptographie asymétrique, clés publiques, clés privées" ;
+  cv:domain "Cybersécurité"@fr ;
+  cv:usesSkill cv:sk_cyber, cv:sk_linux ;
+  cv:order 1 .
+
+cv:p_vehicule a schema:CreativeWork ;
+  schema:name "Évitement d'obstacles par véhicule autonome"@fr ;
+  schema:description "Projet d'automatique : modélisation et simulation d'un véhicule autonome capable d'éviter des obstacles."@fr ;
+  schema:keywords "Matlab, Simulink, automatique, véhicule autonome" ;
+  cv:domain "Robotique & automatique"@fr ;
+  cv:usesSkill cv:sk_matlab, cv:sk_auto ;
+  cv:order 2 .
+
+cv:p_turtlebot a schema:CreativeWork ;
+  schema:name "Détection d'objets avec un TurtleBot"@fr ;
+  schema:description "Détection d'objets à partir des capteurs d'un robot TurtleBot : lidar, capteurs à ultrasons et caméra."@fr ;
+  schema:keywords "TurtleBot, lidar, ultrason, caméra, capteurs, robot" ;
+  cv:domain "Robotique & automatique"@fr ;
+  cv:usesSkill cv:sk_auto ;
+  cv:order 3 .
+
+cv:p_video a schema:CreativeWork ;
+  schema:name "Application de partage vidéo"@fr ;
+  schema:description "Projet informatique : conception d'une application de partage de vidéos, menée selon une gestion de projet en cascade."@fr ;
+  schema:keywords "JavaFX, Java, gestion de projet, cycle en cascade" ;
+  cv:domain "Développement logiciel"@fr ;
+  cv:usesSkill cv:sk_java, cv:sk_javafx, cv:sk_pm ;
+  cv:order 4 .
+
+cv:p_messagerie a schema:CreativeWork ;
+  schema:name "Application web de messagerie"@fr ;
+  schema:description "Développement web d'une application de messagerie avec un back-end Java Spring Boot / Thymeleaf et un front-end React TypeScript."@fr ;
+  schema:keywords "Java, Spring Boot, Thymeleaf, React, TypeScript, web" ;
+  cv:domain "Web & mobile"@fr ;
+  cv:usesSkill cv:sk_java, cv:sk_spring, cv:sk_react, cv:sk_js ;
+  cv:order 5 .
+
+cv:p_mobile_cyber a schema:CreativeWork ;
+  schema:name "Application mobile de sensibilisation à la cybersécurité"@fr ;
+  schema:description "Développement mobile d'une application de sensibilisation à la cybersécurité, en React Native avec Expo Go."@fr ;
+  schema:keywords "React Native, Expo Go, mobile, cybersécurité, sensibilisation" ;
+  cv:domain "Web & mobile"@fr ;
+  cv:usesSkill cv:sk_react, cv:sk_js, cv:sk_cyber ;
+  cv:order 6 .
+
+cv:p_bourse a schema:CreativeWork ;
+  schema:name "Marché boursier en systèmes répartis"@fr ;
+  schema:description "Application de marché boursier fonctionnant en systèmes répartis, écrite en Go avec plusieurs contrôleurs."@fr ;
+  schema:keywords "Go, systèmes répartis, contrôleurs multiples, bourse" ;
+  cv:domain "Systèmes répartis"@fr ;
+  cv:usesSkill cv:sk_go, cv:sk_distrib ;
+  cv:order 7 .
+
+cv:p_7wonders a schema:CreativeWork ;
+  schema:name "IHM du jeu de société 7 Wonders Duel"@fr ;
+  schema:description "Développement de l'interface homme-machine d'un jeu vidéo de plateau inspiré de 7 Wonders Duel, en C++ avec Qt."@fr ;
+  schema:keywords "C++, Qt, IHM, jeu de plateau" ;
+  cv:domain "Jeux & IHM"@fr ;
+  cv:usesSkill cv:sk_c, cv:sk_qt ;
+  cv:order 8 .
+
+cv:p_vr a schema:CreativeWork ;
+  schema:name "Jeu vidéo en réalité virtuelle"@fr ;
+  schema:description "Conception d'un jeu vidéo en réalité virtuelle, jouable avec un casque ou dans un CAVE VR."@fr ;
+  schema:keywords "réalité virtuelle, VR, casque, CAVE, jeu vidéo" ;
+  cv:domain "Jeux & IHM"@fr ;
+  cv:order 9 .
+
+cv:p_ia a schema:CreativeWork ;
+  schema:name "Jeu stratégique à somme nulle — moteur de décision IA"@fr ;
+  schema:description "Jeu de stratégie à somme nulle doté d'un moteur de décision par intelligence artificielle."@fr ;
+  schema:keywords "intelligence artificielle, IA, jeu à somme nulle, stratégie, décision" ;
+  cv:domain "Intelligence artificielle"@fr ;
+  cv:usesSkill cv:sk_ai ;
+  cv:order 10 .
+
+cv:p_bibliotheque a schema:CreativeWork ;
+  schema:name "Base de données de bibliothèque"@fr ;
+  schema:description "Conception d'une base de données de bibliothèque pour la gestion des emprunts."@fr ;
+  schema:keywords "base de données, bibliothèque, emprunts, modélisation" ;
+  cv:domain "Données"@fr ;
+  cv:usesSkill cv:sk_db ;
+  cv:order 11 .
+
+cv:p_prediction a schema:CreativeWork ;
+  schema:name "Modèles de données pour la prédiction"@fr ;
+  schema:description "Utilisation de modèles de données pour réaliser des prédictions."@fr ;
+  schema:keywords "prédiction, modèles, données, analyse" ;
+  cv:domain "Données"@fr ;
+  cv:usesSkill cv:sk_data ;
+  cv:order 12 .
+
+cv:p_moe_bar a schema:CreativeWork ;
+  schema:name "Maîtrise d'œuvre — restauration d'un bar à Compiègne"@fr ;
+  schema:description "Gestion de projet en tant que maîtrise d'œuvre (MOE) pour la restauration d'un bar à Compiègne."@fr ;
+  schema:keywords "MOE, maîtrise d'œuvre, gestion de projet, Compiègne" ;
+  cv:domain "Gestion de projet"@fr ;
+  cv:usesSkill cv:sk_pm ;
+  cv:order 13 .

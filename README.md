@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# CV interactif — Antoine THIAMENY
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site CV en React + TypeScript + Vite, entièrement généré à partir d'un graphe RDF : **[`src/data/cv.ttl`](src/data/cv.ttl)**.
+Modifier ce fichier met à jour toutes les vues, l'assistant de recherche **et le PDF**.
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Onglet | Contenu |
+| --- | --- |
+| **Accueil** | Présentation, chiffres clés, accès rapide à l'assistant |
+| **CV → Classique** | Le CV en cartes (expériences, formation, projets, compétences) |
+| **CV → Document** | Feuille A4 imprimable + **PDF généré dans le navigateur** depuis `cv.ttl` (5 couleurs au choix) |
+| **CV → Chronologie** | Frise type Gantt + liste chronologique |
+| **CV → Compétences** | Usage réel de chaque compétence + matrice projets × compétences |
+| **CV → Graphe 2D / 3D** | Graphe de connaissances (vue sémantique ou triplets RDF bruts), filtres, recherche de nœud |
+| **CV → Données RDF** | Explorateur de triplets (motif `?s ?p ?o`) et source Turtle |
+| **Projets** | Filtres par domaine, compétence et mot-clé |
+| **Assistant** | RAG côté client : découpage du CV, index BM25 français, synonymes FR/EN, tolérance aux fautes, réponse extractive citée |
 
-## React Compiler
+Recherche globale : **Ctrl + K**. Thèmes de couleurs : Aurore, Crépuscule, Jungle, Papier (bouton palette).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Développement
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # génère dist/
+npm run preview  # sert dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Mettre à jour le CV
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Tout se trouve dans `src/data/cv.ttl` :
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- ajouter un projet : une ressource `cv:p_xxx a schema:CreativeWork` + l'ajouter à `cv:hasProject` de `cv:me` ;
+- relier un projet ou une expérience à une compétence : `cv:usesSkill cv:sk_xxx` ;
+- `cv:order` fixe l'ordre d'affichage ; `cv:tasks ( ... )` la liste des puces d'une expérience.
+
+## Déploiement sur GitHub Pages
+
+Le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) construit et publie le site à chaque `push` sur `main`.
+
+1. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions** (une seule fois).
+2. `git push` sur `main`.
+3. Le site est publié sur `https://athiamen.github.io/myCV/`.
+
+Le site utilise un routage par `#` et des chemins relatifs : il fonctionne sous n'importe quel sous-chemin, sans configuration.
+
+## Structure
+
+```
+src/
+  data/cv.ttl          source unique des données (RDF / Turtle)
+  lib/cv.ts            parsing RDF (N3.js) → modèle typé
+  lib/rag.ts           moteur de recherche / RAG
+  lib/graph.ts         construction des graphes
+  pdf/                 génération du PDF (@react-pdf/renderer)
+  pages/, views/       pages et vues du CV
+  components/          en-tête, palette de recherche, graphe…
 ```

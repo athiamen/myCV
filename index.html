@@ -1,9 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr" data-theme="aurora">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV Antoine THIAMENY 3D</title>
+    <title>Antoine THIAMENY — Élève ingénieur en Génie Informatique</title>
+    <meta
+      name="description"
+      content="CV interactif d'Antoine THIAMENY, élève ingénieur en Génie Informatique à l'UTC : expériences, projets, compétences, graphe de connaissances et assistant de recherche."
+    />
+    <meta property="og:title" content="Antoine THIAMENY — CV interactif" />
+    <meta property="og:description" content="Élève ingénieur en Génie Informatique (UTC) — Système Informatique | Développement Logiciel." />
+    <meta property="og:type" content="profile" />
+    <meta name="theme-color" content="#0b1024" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // apply the saved theme before first paint (avoids a flash of the wrong colours)
+      try {
+        var t = localStorage.getItem('cv-theme')
+        if (t) document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
