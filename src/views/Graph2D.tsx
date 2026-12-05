@@ -108,7 +108,12 @@ function Engine2D({ data, palette, hidden, selectedId, neighbourIds, onSelect, f
       .autoPauseRedraw(false)
 
     g.d3Force('charge')?.strength?.(-140)
-    setTimeout(() => g.zoomToFit(600, 40), 900)
+    // frame the whole graph once the layout has settled (only the first time)
+    let fitted = false
+    g.onEngineStop(() => {
+      if (!fitted) g.zoomToFit(700, 40)
+      fitted = true
+    })
 
     const ro = new ResizeObserver(() => g.width(host.clientWidth).height(host.clientHeight))
     ro.observe(host)
@@ -121,8 +126,11 @@ function Engine2D({ data, palette, hidden, selectedId, neighbourIds, onSelect, f
   }, [palette])
 
   useEffect(() => {
-    fg.current?.graphData(data)
-    setTimeout(() => fg.current?.zoomToFit(600, 40), 900)
+    const g = fg.current
+    if (!g) return
+    g.graphData(data)
+    const t = setTimeout(() => g.zoomToFit(700, 40), 2500)
+    return () => clearTimeout(t)
   }, [data])
 
   useEffect(() => {

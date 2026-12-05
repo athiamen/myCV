@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="aurora">
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
     <meta property="og:title" content="Antoine THIAMENY — CV interactif" />
     <meta property="og:description" content="Élève ingénieur en Génie Informatique (UTC) — Système Informatique | Développement Logiciel." />
     <meta property="og:type" content="profile" />
-    <meta name="theme-color" content="#0b1024" />
+    <meta name="theme-color" content="#09090b" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,28 @@
       // apply the saved theme before first paint (avoids a flash of the wrong colours)
       try {
         var t = localStorage.getItem('cv-theme')
-        if (t) document.documentElement.dataset.theme = t
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
       } catch (e) {}
     </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // If the app did not start (file opened directly from disk, no web server…), explain why instead of a blank page.
+      setTimeout(function () {
+        var root = document.getElementById('root')
+        if (root && !root.childElementCount) {
+          root.innerHTML =
+            '<div style="max-width:620px;margin:12vh auto;padding:28px;font-family:system-ui,sans-serif;line-height:1.6;border-radius:16px;background:#17171b;color:#f4f4f5">' +
+            '<h2 style="margin-top:0">Le site doit être ouvert via un serveur web</h2>' +
+            '<p>Ouvrir directement le fichier <code>index.html</code> ne fonctionne pas (le navigateur bloque les scripts en <code>file://</code>).</p>' +
+            '<p>Dans un terminal, à la racine du projet :</p>' +
+            '<pre style="background:#09090b;padding:12px;border-radius:8px">npm install\nnpm run dev</pre>' +
+            '<p>puis ouvrez <b>http://localhost:5173</b>.</p></div>'
+        }
+      }, 4000)
+    </script>
   </body>
 </html>

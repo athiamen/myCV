@@ -71,6 +71,14 @@ function Engine3D({ data, palette, hidden, selectedId, neighbourIds, onSelect, f
         flyTo(n)
       })
       .onBackgroundClick(() => onSelectRef.current(null))
+      .cooldownTicks(150)
+
+    // frame the whole graph once the layout has settled (only the first time)
+    let fitted = false
+    g.onEngineStop(() => {
+      if (!fitted) g.zoomToFit(800, 30)
+      fitted = true
+    })
 
     const ro = new ResizeObserver(() => g.width(host.clientWidth).height(host.clientHeight))
     ro.observe(host)

@@ -108,8 +108,8 @@ function load() {
   const lists = store.extractLists({ remove: false }) as Record<string, Term[]>
 
   const iri = (local: string, ns = NS.cv) => ns + local
-  const objs = (s: string, p: string): Term[] => store.getObjects(s, p, null)
-  const lit = (s: string, p: string) => objs(s, p)[0]?.value ?? ''
+  const objs = (s: string | Term, p: string): Term[] => store.getObjects(s, p, null)
+  const lit = (s: string | Term, p: string) => objs(s, p)[0]?.value ?? ''
   const order = (s: string) => Number(lit(s, NS.cv + 'order') || 999)
   const S = (local: string) => iri(local, NS.schema)
   const C = (local: string) => iri(local, NS.cv)
@@ -162,7 +162,7 @@ function load() {
   }
   const skillIds = (s: string) => objs(s, C('usesSkill')).map(t => shortId(t.value))
 
-  const address = objs(me, S('address'))[0]?.value ?? ''
+  const address: Term | string = objs(me, S('address'))[0] ?? ''
 
   const cv: CV = {
     name: lit(me, S('name')),

@@ -17,7 +17,7 @@ Modifier ce fichier met à jour toutes les vues, l'assistant de recherche **et l
 | **Projets** | Filtres par domaine, compétence et mot-clé |
 | **Assistant** | RAG côté client : découpage du CV, index BM25 français, synonymes FR/EN, tolérance aux fautes, réponse extractive citée |
 
-Recherche globale : **Ctrl + K**. Thèmes de couleurs : Aurore, Crépuscule, Jungle, Papier (bouton palette).
+Recherche globale : **Ctrl + K**. Thème clair ou sombre (bouton soleil / lune ; par défaut, celui du système).
 
 ## Développement
 
